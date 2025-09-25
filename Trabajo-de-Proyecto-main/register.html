@@ -1,0 +1,18 @@
+<form id="formRegistro">
+  <input type="text" name="nombre" placeholder="Nombre" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Contraseña" required>
+  <button type="submit">Registrarse</button>
+</form>
+<div id="msgRegistro"></div>
+<script>
+document.getElementById('formRegistro').onsubmit = function(e) {
+  e.preventDefault();
+  fetch('php/register.php', {
+    method: 'POST',
+    body: new FormData(this)
+  })
+  .then(r => r.text())
+  .then(d => document.getElementById('msgRegistro').textContent = d);
+};
+</script>

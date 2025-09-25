@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sitio Responsive TP10</title>
+  <style>
+    /* --- ESTILOS PARA QUE LA PÁGINA SE VEA LINDA --- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: linear-gradient(to bottom right, #00ace0, #3023e0);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    header,
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      position: relative;
+      width: 100%;
+    }
+
+    header::before {
+      content: "🆕 NUEVO";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: red;
+      color: white;
+      padding: 0.3rem 0.6rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      animation: deslizar 3s linear infinite;
+    }
+
+    @keyframes deslizar {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(10px); }
+      100% { transform: translateX(0); }
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 700px;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 0.5em;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      text-align: center;
+      margin: 0.2em;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 2em 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    li {
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 15px;
+      width: 250px;
+      text-align: center;
+      font-size: 1.8rem;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    li:hover,
+    li:focus {
+      transform: scale(1.05);
+      background-color: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+      display: block;
+      padding: 0.8em 1em;
+    }
+
+    @media (max-width: 500px) {
+      li {
+        width: 80%;
+        font-size: 1.5rem;
+      }
+    }
+
+    .seccion {
+      display: none;
+      width: 100%;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .seccion iframe {
+      width: 100%;
+      max-width: 600px;
+      height: 700px;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    #tvtime iframe {
+      width: 90vw;
+      height: 90vh;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO DE LA PÁGINA -->
+  <header>
+    <h1>RANDOM cosas</h1>
+  </header>
+
+  <main>
+    <section>
+
+      <!-- NOMBRES DE LOS INTEGRANTES -->
+      <h2>Realizado por:</h2>
+      <h2>Mateo Villegas, Bruno Bautista, Juan Martín Romero y Edgar Hernández</h2>
+      
+      <h2>Registrarse</h2>
+      <form id="formRegistro">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Registrarse</button>
+      </form>
+      <div id="msgRegistro"></div>
+
+      <!-- MENSAJE PARA ELEGIR OPCIÓN -->
+      <h2>Elija alguna de las opciones:</h2>
+      <ul>
+        <!-- Cada opción abre un juego diferente -->
+        <li>
+          <a href="#" onclick="mostrarSeccion('juego'); return false;">
+            yin and yang
+          </a>
+        </li>
+        <li>
+          <a href="#" onclick="mostrarSeccion('memoria'); return false;">
+            Memoria
+          </a>
+        </li>
+        <li>
+          <a href="#" onclick="mostrarSeccion('tvtime'); return false;">
+            TV TIME
+          </a>
+        </li>
+        <li>
+          <a href="#" onclick="mostrarSeccion('rastreador'); return false;">
+            Rastreador
+          </a>
+        </li>
+        <li>
+          <a href="#" onclick="mostrarSeccion('calculador'); return false;">
+            Calculador
+          </a>
+        </li>
+      </ul>
+
+      <!-- SECCIÓN DEL JUEGO "yin and yang" -->
+      <div id="juego" class="seccion">
+        <h2>Juego: Gravedad</h2>
+        <!-- Aquí se muestra el juego en una ventana interna (iframe) -->
+        <iframe src="yin and yang.html" title="Juego yin and yang"></iframe>
+      </div>
+
+      <!-- SECCIÓN DEL JUEGO "TV TIME" -->
+      <div id="tvtime" class="seccion">
+        <h2>TV TIME</h2>
+        <iframe id="tvtimeFrame" title="TV TIME"></iframe>
+      </div>
+
+      <!-- SECCIÓN DEL JUEGO "Rastreador" -->
+      <div id="rastreador" class="seccion">
+        <h2>Juego: Rastreador</h2>
+        <iframe src="rastreador.html" title="Juego Rastreador"></iframe>
+      </div>
+
+      <!-- SECCIÓN DEL JUEGO "Calculador" -->
+      <div id="calculador" class="seccion">
+        <h2>Juego: Calculador</h2>
+        <iframe src="calculadora.html" title="calculador"></iframe>
+      </div>
+
+      <!-- SECCIÓN DEL JUEGO "Memoria" -->
+      <div id="memoria" class="seccion">
+        <h2>Juego: Memoria</h2>
+        <iframe src="memoria.html" title="Juego Memoria"></iframe>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>© 2025 - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // FUNCIÓN PARA MOSTRAR LA SECCIÓN QUE EL USUARIO ELIGE
+    function mostrarSeccion(id) {
+      // Lista de todas las secciones posibles
+      const secciones = ['juego', 'tvtime', 'rastreador', 'calculador','memoria'];
+      // Recorre cada sección y la muestra u oculta según lo que elija el usuario
+      secciones.forEach(sec => {
+        // Si es la que eligió el usuario, la muestra. Si no, la oculta.
+        document.getElementById(sec).style.display = (sec === id) ? (id === 'tvtime' ? 'flex' : 'block') : 'none';
+      });
+
+      // Si el usuario elige "TV TIME", carga el juego solo una vez
+      if (id === 'tvtime') {
+        const tvIframe = document.getElementById("tvtimeFrame");
+        if (!tvIframe.src) tvIframe.src = "tv-time.html";
+      }
+
+      // Hace que la página se desplace suavemente hasta la sección elegida
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+
+  <script>
+  document.getElementById('formRegistro').onsubmit = function(e) {
+    e.preventDefault();
+    fetch('php/register.php', {
+      method: 'POST',
+      body: new FormData(this)
+    })
+    .then(r => r.text())
+    .then(d => document.getElementById('msgRegistro').textContent = d);
+  };
+</script>
+</body>
+</html>

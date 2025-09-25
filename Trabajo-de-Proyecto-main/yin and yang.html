@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini FNF - Pulsar Flechas</title>
+  <style>
+    body {
+      background: #222;
+      color: #fff;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+    }
+    h1 { margin-top: 20px; }
+    #puntaje { font-size: 1.2em; margin: 10px; }
+    canvas {
+      background: #111;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #000;
+      margin-bottom: 10px;
+    }
+    #instrucciones {
+      font-size: 1em;
+      margin-bottom: 10px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mini FNF</h1>
+  <div id="instrucciones">Presiona las flechas cuando estén sobre la línea gris</div>
+  <canvas id="game" width="400" height="600"></canvas>
+  <div id="puntaje">Puntaje: 0</div>
+  <script>
+    // Configuración
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const flechas = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'];
+    const colores = ['#f55', '#5f5', '#55f', '#ff5'];
+    const hitY = 500; // Y de la zona de acierto
+    let puntaje = 0;
+
+    // Flechas activas en pantalla
+    let activas = [];
+
+    // Estado de pulsación visual
+    let pulsadas = [false, false, false, false];
+
+    // Genera una flecha nueva cada cierto tiempo
+    setInterval(() => {
+      const tipo = Math.floor(Math.random() * 4);
+      activas.push({
+        tipo,
+        y: -50,
+        hit: false
+      });
+    }, 900);
+
+    // Dibuja una flecha
+    function dibujarFlecha(x, y, tipo, color, resaltada = false) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = resaltada ? "#fff" : color;
+      ctx.globalAlpha = resaltada ? 0.8 : 1;
+      ctx.beginPath();
+      let size = resaltada ? 32 : 24;
+      if (tipo === 0) { // Izquierda
+        ctx.moveTo(-size, 0); ctx.lineTo(0, -size); ctx.lineTo(0, -10); ctx.lineTo(size, -10);
+        ctx.lineTo(size, 10); ctx.lineTo(0, 10); ctx.lineTo(0, size); ctx.closePath();
+      } else if (tipo === 1) { // Arriba
+        ctx.moveTo(0, -size); ctx.lineTo(-size, 0); ctx.lineTo(-10, 0); ctx.lineTo(-10, size);
+        ctx.lineTo(10, size); ctx.lineTo(10, 0); ctx.lineTo(size, 0); ctx.closePath();
+      } else if (tipo === 2) { // Abajo
+        ctx.moveTo(0, size); ctx.lineTo(-size, 0); ctx.lineTo(-10, 0); ctx.lineTo(-10, -size);
+        ctx.lineTo(10, -size); ctx.lineTo(10, 0); ctx.lineTo(size, 0); ctx.closePath();
+      } else if (tipo === 3) { // Derecha
+        ctx.moveTo(size, 0); ctx.lineTo(0, -size); ctx.lineTo(0, -10); ctx.lineTo(-size, -10);
+        ctx.lineTo(-size, 10); ctx.lineTo(0, 10); ctx.lineTo(0, size); ctx.closePath();
+      }
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Dibuja el juego
+    function dibujar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Zona de acierto
+      ctx.fillStyle = '#888';
+      ctx.fillRect(0, hitY - 2, canvas.width, 4);
+
+      // Flechas
+      activas.forEach(f => {
+        const x = 80 + f.tipo * 80;
+        dibujarFlecha(x, f.y, f.tipo, colores[f.tipo]);
+      });
+
+      // Flechas de pulsación visual (abajo)
+      for (let i = 0; i < 4; i++) {
+        const x = 80 + i * 80;
+        dibujarFlecha(x, hitY + 60, i, colores[i], pulsadas[i]);
+      }
+    }
+
+    // Actualiza posiciones
+    function actualizar() {
+      activas.forEach(f => f.y += 5);
+      // Elimina flechas que pasaron la zona
+      activas = activas.filter(f => f.y < canvas.height + 30);
+    }
+
+    // Loop principal
+    function loop() {
+      actualizar();
+      dibujar();
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // Detecta teclas
+    window.addEventListener('keydown', e => {
+      const idx = flechas.indexOf(e.key);
+      if (idx === -1) return;
+      // Efecto visual de pulsación
+      pulsadas[idx] = true;
+      setTimeout(() => pulsadas[idx] = false, 150);
+
+      // Busca flecha en zona de acierto
+      for (let f of activas) {
+        if (f.tipo === idx && !f.hit && Math.abs(f.y - hitY) < 30) {
+          f.hit = true;
+          puntaje += 10;
+          document.getElementById('puntaje').textContent = 'Puntaje: ' + puntaje;
+          break;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

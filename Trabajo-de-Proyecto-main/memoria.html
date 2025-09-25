@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego de Memoria</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffb347, #ffcc33);
+      font-family: Arial, sans-serif;
+      color: #333;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+    }
+    #temporizador {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #0077b6;
+    }
+    #tablero {
+      display: grid;
+      grid-template-columns: repeat(4, 80px);
+      grid-gap: 15px;
+      justify-content: center;
+      margin: 30px auto;
+    }
+    .carta {
+      width: 80px;
+      height: 80px;
+      background: #fff;
+      border-radius: 10px;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      user-select: none;
+    }
+    .descubierta {
+      background: #00ace0;
+      color: #fff;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <h2>Juego de Memoria</h2>
+  <div id="temporizador">Tiempo: 0s</div>
+  <div id="tablero"></div>
+  <p id="mensaje"></p>
+  <script>
+    const emojis = ['🍎','🍌','🍇','🍒','🍎','🍌','🍇','🍒'];
+    let cartas = [];
+    let seleccionadas = [];
+    let bloqueado = false;
+    let paresEncontrados = 0;
+    let tiempo = 0;
+    let intervalo;
+    let juegoIniciado = false;
+
+    function mezclar(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function iniciarTemporizador() {
+      tiempo = 0;
+      document.getElementById('temporizador').textContent = `Tiempo: 0s`;
+      intervalo = setInterval(() => {
+        tiempo++;
+        document.getElementById('temporizador').textContent = `Tiempo: ${tiempo}s`;
+      }, 1000);
+    }
+
+    function detenerTemporizador() {
+      clearInterval(intervalo);
+    }
+
+    function crearTablero() {
+      cartas = [];
+      seleccionadas = [];
+      paresEncontrados = 0;
+      bloqueado = false;
+      juegoIniciado = false;
+      document.getElementById('mensaje').textContent = '';
+      document.getElementById('temporizador').textContent = `Tiempo: 0s`;
+      const tablero = document.getElementById('tablero');
+      tablero.innerHTML = '';
+      let cartasMezcladas = [...emojis];
+      mezclar(cartasMezcladas);
+      cartasMezcladas.forEach((emoji, i) => {
+        const carta = document.createElement('div');
+        carta.className = 'carta';
+        carta.dataset.indice = i;
+        carta.textContent = '';
+        carta.onclick = () => voltearCarta(carta, emoji);
+        cartas.push({elemento: carta, emoji, descubierta: false});
+        tablero.appendChild(carta);
+      });
+    }
+
+    function voltearCarta(carta, emoji) {
+      if (bloqueado || carta.classList.contains('descubierta')) return;
+      if (!juegoIniciado) {
+        iniciarTemporizador();
+        juegoIniciado = true;
+      }
+      carta.textContent = emoji;
+      carta.classList.add('descubierta');
+      seleccionadas.push(carta);
+
+      if (seleccionadas.length === 2) {
+        bloqueado = true;
+        const [c1, c2] = seleccionadas;
+        const i1 = c1.dataset.indice;
+        const i2 = c2.dataset.indice;
+        if (cartas[i1].emoji === cartas[i2].emoji) {
+          paresEncontrados++;
+          seleccionadas = [];
+          bloqueado = false;
+          if (paresEncontrados === emojis.length / 2) {
+            detenerTemporizador();
+            document.getElementById('mensaje').textContent = `¡Ganaste! Tiempo: ${tiempo}s`;
+            // Aquí podrías enviar el tiempo al servidor con AJAX si tienes login
+            fetch('php/guardar_memoria.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: 'tiempo=' + tiempo
+            })
+            .then(r => r.text())
+            .then(d => alert(d));  
+        }
+        } else {
+          setTimeout(() => {
+            c1.textContent = '';
+            c2.textContent = '';
+            c1.classList.remove('descubierta');
+            c2.classList.remove('descubierta');
+            seleccionadas = [];
+            bloqueado = false;
+          }, 1000);
+        }
+      }
+    }
+
+    crearTablero();
+  </script>
+</body>
+</html>

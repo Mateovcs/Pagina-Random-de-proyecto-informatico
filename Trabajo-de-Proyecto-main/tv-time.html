@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>It's TV Time!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Komika+Axis&display=swap');
+
+    body {
+      background-color: black;
+      color: white;
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      margin: 0;
+      padding-top: 60px;
+    }
+
+    #startBtn {
+      background-color: #ffff33;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: black;
+      cursor: pointer;
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      box-shadow: 0 0 15px #ffff33;
+    }
+
+    #container {
+      margin-top: 40px;
+      animation: shake 0.5s ease-in-out 1;
+      position: relative;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      display: none;
+    }
+
+    #character, #gifCharacter {
+      width: 300px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    #gifCharacter {
+      display: none; /* oculto al inicio */
+    }
+
+    #dialogue {
+      background: black;
+      border: 6px solid white;
+      border-radius: 30px;
+      padding: 15px 30px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Komika Axis', 'Comic Sans MS', cursive, sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      color: #ff0000;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+      -webkit-text-stroke: 0.8px white;
+      user-select: none;
+      white-space: nowrap;
+      box-shadow: 0 0 10px #ffff33;
+      display: none;
+      z-index: 10;
+    }
+
+    #dialogue::before {
+      content: '';
+      position: absolute;
+      top: -10px; bottom: -10px;
+      left: -10px; right: -10px;
+      background:
+        radial-gradient(circle, #ffff33 2px, transparent 3px),
+        radial-gradient(circle, #ffff33 1.5px, transparent 2.5px),
+        radial-gradient(circle, #ffff33 2px, transparent 3px),
+        radial-gradient(circle, #ffff33 1.5px, transparent 3px);
+      background-repeat: repeat;
+      background-size: 40px 40px;
+      background-position: 5px 5px, 20px 15px, 10px 25px, 30px 30px;
+      pointer-events: none;
+      z-index: -1;
+      border-radius: 30px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="startBtn">¡Comenzar TV Time!</button>
+
+  <div id="container">
+    <img id="character" src="tv-character.png" alt="Personaje TV" />
+    <img id="gifCharacter" src="tenna.gif" alt="Personaje Animado" />
+    <div id="dialogue"></div>
+  </div>
+
+  <audio id="sound1" src="tv-time.mp3"></audio>
+  <audio id="sound2" src="27. It_s TV Time_ (DELTARUNE Chapter 3 4 Soundtrack) - Toby Fox(M4A_128K).m4a"></audio>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const container = document.getElementById('container');
+    const dialogue = document.getElementById('dialogue');
+    const sound1 = document.getElementById('sound1');
+    const sound2 = document.getElementById('sound2');
+    const character = document.getElementById('character');
+    const gifCharacter = document.getElementById('gifCharacter');
+
+    const estados = [
+      "IT'S!!",
+      "IT'S!! T",
+      "IT'S!! TV!",
+      "IT'S!! TV! TIME!!!"
+    ];
+    const delays = [0, 1000, 1800, 2700];
+
+    startBtn.addEventListener('click', () => {
+      container.style.display = 'block';
+      startBtn.style.display = 'none';
+      dialogue.style.display = 'none';
+      dialogue.textContent = '';
+
+      sound1.currentTime = 0;
+
+      // Reproducir primer audio tras 3 segundos
+      setTimeout(() => {
+        sound1.play().catch(err => console.log("Error al reproducir audio:", err));
+      }, 3000);
+    });
+
+    sound1.addEventListener('play', () => {
+      dialogue.style.display = 'block';
+      estados.forEach((texto, i) => {
+        setTimeout(() => {
+          dialogue.textContent = texto;
+        }, delays[i]);
+      });
+    });
+
+    sound1.addEventListener('ended', () => {
+      // Oculta primer personaje y texto
+      character.style.display = 'none';
+      dialogue.style.display = 'none';
+
+      // Muestra nuevo personaje animado
+      gifCharacter.style.display = 'block';
+
+      // Reproduce segundo audio
+      sound2.currentTime = 0;
+      sound2.play().catch(err => console.log("Error al reproducir el segundo audio:", err));
+    });
+  </script>
+
+</body>
+</html>

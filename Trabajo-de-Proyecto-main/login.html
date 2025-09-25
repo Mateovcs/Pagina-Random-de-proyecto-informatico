@@ -1,0 +1,17 @@
+<form id="formLogin">
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Contraseña" required>
+  <button type="submit">Ingresar</button>
+</form>
+<div id="msgLogin"></div>
+<script>
+document.getElementById('formLogin').onsubmit = function(e) {
+  e.preventDefault();
+  fetch('php/login.php', {
+    method: 'POST',
+    body: new FormData(this)
+  })
+  .then(r => r.text())
+  .then(d => document.getElementById('msgLogin').textContent = d);
+};
+</script>

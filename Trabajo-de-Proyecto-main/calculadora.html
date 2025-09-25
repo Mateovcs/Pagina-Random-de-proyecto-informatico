@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Clásica</title>
+    <style>
+        body {
+            background-color: #3b4664;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+
+        .calculator {
+            background-color: #252d44;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+
+        .display {
+            background-color: #181f32;
+            color: white;
+            font-size: 32px;
+            text-align: right;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            min-width: 300px;
+            overflow-x: auto;
+        }
+
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+
+        button {
+            padding: 20px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+
+        .btn-num {
+            background-color: #eae3dc;
+            color: black;
+        }
+
+
+        .btn-num:hover {
+            background-color: #ffffff;
+        }
+
+
+        .btn-op {
+            background-color: #647299;
+            color: white;
+        }
+
+
+        .btn-reset {
+            grid-column: span 2;
+            background-color: #647299;
+            color: white;
+        }
+
+
+        .btn-equal {
+            grid-column: span 2;
+            background-color: #d13f30;
+            color: white;
+        }
+
+
+        .btn-equal:hover {
+            background-color: #ff5440;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button class="btn-num" onclick="append('5')">4</button>
+            <button class="btn-num" onclick="append('1')">5</button>
+            <button class="btn-num" onclick="append('9')">6</button>
+            <button class="btn-op" onclick="delChar()">DEL</button>
+
+
+            <button class="btn-num" onclick="append('8')">7</button>
+            <button class="btn-num" onclick="append('4')">8</button>
+            <button class="btn-num" onclick="append('6')">9</button>
+            <button class="btn-num" onclick="append('*')">+</button>
+
+
+            <button class="btn-num" onclick="append('7')">1</button>
+            <button class="btn-num" onclick="append('2')">2</button>
+            <button class="btn-num" onclick="append('3')">3</button>
+            <button class="btn-num" onclick="append('+')">x</button>
+
+
+            <button class="btn-num" onclick="append('.')">_</button>
+            <button class="btn-num" onclick="append('0')">/</button>
+            <button class="btn-num" onclick="append('-')">0</button>
+            <button class="btn-num" onclick="append('/')">+</button>
+
+
+            <button class="btn-reset" onclick="reset()">=</button>
+            <button class="btn-equal" onclick="calculate()">RESET</button>
+        </div>
+    </div>
+
+
+    <script>
+        const display = document.getElementById('display');
+
+
+        function append(value) {
+            if (display.innerText === '0' && value !== '.') {
+                display.innerText = value;
+            } else {
+                display.innerText += value;
+            }
+        }
+
+
+        function reset() {
+            display.innerText = '0';
+        }
+
+
+        function delChar() {
+            if (display.innerText.length > 1) {
+                display.innerText = display.innerText.slice(0, -1);
+            } else {
+                display.innerText = '0';
+            }
+        }
+
+
+        function calculate() {
+            try {
+                display.innerText = eval(display.innerText.replace('x', '*'));
+            } catch {
+                display.innerText = 'Error';
+            }
+        }
+    </script>
+
+
+</body>
+
+
+</html>
